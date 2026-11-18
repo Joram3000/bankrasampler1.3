@@ -27,6 +27,9 @@ void setScopeDisplaySuspended(bool suspended);
 class ISettingsScreen; // forward
 ISettingsScreen* createSettingsScreen();
 
+// Full-screen text message (max ~21 characters per line); suspends the scope.
+void showMessage(const char *line1, const char *line2 = nullptr);
+
 // Show splash/logo and block scope updates until hideSplash() is called.
 void showSplash();
 void hideSplash();

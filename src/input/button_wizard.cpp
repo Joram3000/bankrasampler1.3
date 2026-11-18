@@ -164,9 +164,11 @@ void runButtonWizard() {
         delay(WIZARD_RELEASE_WAIT_MS);
     }
 
-    wizardDraw("Opgeslagen!", "Herstart...");
+    // The new channels are already live (setButtonChannel / runtime*Channel
+    // above), so setup() just carries on — no reboot needed.
     Serial.println(F("[WIZARD] Done — saving pin config"));
     savePinConfigToSd();
+    wizardDraw("Opgeslagen!");
     delay(1500);
 
     setScopeDisplaySuspended(false);

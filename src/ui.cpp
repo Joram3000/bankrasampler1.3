@@ -129,6 +129,20 @@ ISettingsScreen* createSettingsScreen() {
     return s;
 }
 
+void showMessage(const char *line1, const char *line2) {
+    setScopeDisplaySuspended(true);
+    if (auto m = scopeDisplay.getMutex()) {
+        if (*m != NULL && xSemaphoreTake(*m, pdMS_TO_TICKS(200)) == pdTRUE) {
+            display.clearBuffer();
+            display.setFont(u8g2_font_6x10_tr);
+            if (line1) display.drawStr(0, 26, line1);
+            if (line2) display.drawStr(0, 42, line2);
+            display.sendBuffer();
+            xSemaphoreGive(*m);
+        }
+    }
+}
+
 void showSplash() {
     setScopeDisplaySuspended(true);
     if (auto m = scopeDisplay.getMutex()) {

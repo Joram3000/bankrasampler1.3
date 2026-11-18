@@ -1,5 +1,5 @@
 // this is used to calculate the BPM based on the time between taps
-// we are using the back button in settings mode for this
+// we are using the first button in settings mode for this
 // when tapping, calculate the average speed of the taps and calculate the BPM based on that and use it for the delay length
 // if there is no new tap for 2 seconds, reset the tap count and start over
 

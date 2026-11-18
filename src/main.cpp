@@ -45,8 +45,19 @@ static void initSd() {
         ++attempts;
     }
     if (attempts >= 5) {
-        Serial.println(F("[ERROR] SD init failed — halting"));
-        while (true) vTaskDelay(portMAX_DELAY);
+        // Nothing works without the card (samples, settings, pin config).
+        // The display isn't up yet at this point, so start it just for the
+        // message, then keep trying: once a card works, boot again from
+        // scratch — that also avoids a second initUi() later in setup().
+        Serial.println(F("[ERROR] SD init failed — waiting for a card"));
+        const bool displayOk = initUi();
+        while (!SD.begin(SD_CS_PIN, SPI, 25000000UL, "/sd", SD_MAX_OPEN_FILES)) {
+            // Redrawn each time, in case the scope task drew over it once.
+            if (displayOk) showMessage("SD-kaart fout", "Plaats of check kaart");
+            delay(1000);
+        }
+        Serial.println(F("[SD] Card found — rebooting"));
+        ESP.restart();
     }
     if (DEBUGMODE) Serial.println(F("[INIT] SD OK"));
 }
